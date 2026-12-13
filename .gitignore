@@ -8,6 +8,9 @@ __pycache__/
 !/.env.example
 .DS_Store
 *.log
+*.zip
+*.mp4
+*.webm
+*.wav
 tmp/
-phase5_results.zip
-AIE323_Team24_Final_Submission.zip
+PROJECT_CONTEXT.md
