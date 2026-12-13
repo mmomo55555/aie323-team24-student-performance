@@ -111,6 +111,37 @@ def check_app():
     assert not app.exception and not app.error and len(app.metric) == 4
     assert "Evidence-based findings" in [item.label for item in app.expander]
     nav = app.sidebar.radio[0]
+    expected_nav = [
+        "Overview",
+        "Exploratory Data Analysis",
+        "Preprocessing & Feature Engineering",
+        "Student Prediction",
+        "What-If Analysis",
+        "Data Mining",
+        "Model Development",
+        "Model Evaluation",
+        "Project Assistant",
+    ]
+    assert list(nav.options) == expected_nav
+
+    nav.set_value("Exploratory Data Analysis").run()
+    assert not app.exception and not app.error
+    assert len(app.metric) == 4
+    assert len(app.get("plotly_chart")) == 10
+
+    nav.set_value("Preprocessing & Feature Engineering").run()
+    assert not app.exception and not app.error
+    assert len(app.metric) == 4
+    assert len(app.get("plotly_chart")) >= 4
+    avail = next(item.value for item in app.dataframe if "Selected (Clf)" in item.value)
+    assert list(avail["Pipeline inputs"]) == [34, 35, 37]
+    assert list(avail["Encoded"]) == [47, 48, 50]
+    assert list(avail["Selected (Clf)"]) == [16, 15, 9]
+    assert list(avail["Selected (Reg)"]) == [13, 4, 3]
+    app.radio(key="prep_abs_view").set_value("Log-transformed absences").run()
+    app.selectbox(key="prep_inspect_stage").set_value("late").run()
+    assert not app.exception and not app.error
+
     nav.set_value("Student Prediction").run()
     manifest = read_json("manifest.json", True)
     for scenario, fields in manifest["scenarios"].items():
@@ -136,6 +167,14 @@ def check_app():
     nav.set_value("Data Mining").run()
     assert len(app.tabs) == 2 and not app.exception and not app.error
     assert any({"Support", "Confidence", "Lift"}.issubset(item.value.columns) for item in app.dataframe)
+    nav.set_value("Model Development").run()
+    assert not app.exception and not app.error
+    assert len(app.metric) == 4
+    assert len(app.get("plotly_chart")) >= 8
+    app.selectbox(key="dev_scenario").set_value("late").run()
+    summary = next(item.value for item in app.dataframe if "Selection basis (training CV)" in item.value)
+    assert len(summary) == 6
+    assert not app.exception and not app.error
     nav.set_value("Model Evaluation").run()
     app.selectbox(key="evaluation_scenario").set_value("late").run()
     model_table = next(item.value for item in app.dataframe if "Risk classifier" in item.value)
@@ -180,8 +219,10 @@ if __name__ == "__main__":
                     "Six pipelines loaded and reproduced 237 held-out outputs per task.",
                     "Scenario input matrices matched training features for all 395 rows.",
                     "Probability sums, prohibited grade inputs, invalid options and numeric ranges verified.",
-                    "All six Streamlit pages passed, including scenario-specific profiles, held-out metrics, "
-                    "cross-validation algorithms, diagnostic charts, manual prediction, and What-If reset.",
+                    "All nine Streamlit pages passed, including 10 interactive EDA visualizations, "
+                    "preprocessing & feature engineering views, model development comparisons, "
+                    "scenario-specific profiles, held-out metrics, cross-validation algorithms, "
+                    "diagnostic charts, manual prediction, and What-If reset.",
                     "Gemini response parsing and HTTP 429 fallback passed with simulated HTTP responses.",
                 ]}
     output = ROOT / "report" / "verification.json"

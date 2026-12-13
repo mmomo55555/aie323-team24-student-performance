@@ -84,8 +84,21 @@ def read_json(name, results=False):
 
 
 @lru_cache(maxsize=1)
+def raw_students():
+    return pd.read_csv(ROOT / "student-mat.csv", sep=";")
+
+
+@lru_cache(maxsize=1)
 def students():
     return read_csv("student_features.csv").set_index("row_id")
+
+
+@lru_cache(maxsize=6)
+def pipeline_feature_info(scenario, task):
+    pipe = load_model(scenario, task)
+    encoded = pipe["prep"].get_feature_names_out()
+    selected = [name.split("__", 1)[-1] for name in encoded[pipe["select"].get_support()]]
+    return {"inputs": len(pipe.feature_names_in_), "encoded": len(encoded), "selected": selected}
 
 
 def scenario_fields(scenario):

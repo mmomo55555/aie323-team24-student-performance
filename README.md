@@ -20,12 +20,15 @@ On macOS or Linux, use `python3.12 -m venv .venv` and replace `.venv\Scripts\pyt
 
 | Page | What to do |
 | --- | --- |
-| Overview & Data Analysis | Explore grades, risk, and correlations. Expand the evidence-based findings and limitations. |
+| Overview | Explore cohort statistics, grade and risk distributions, and expandable evidence-based findings and limitations. |
+| Exploratory Data Analysis | Inspect all 10 interactive Plotly visualizations reproducing Phase 1 EDA across academic performance, behavioral factors, demographics, and Spearman correlations. |
+| Preprocessing & Feature Engineering | Review the Phase 2 data quality audit, IQR outlier and zero-grade analysis, risk thresholds, stratified 80/20 split, engineered feature formulas, encoding/scaling/selection, leakage safeguards, and Early/Mid/Late availability. |
 | Student Prediction | Select a stage and choose a student or enter a profile manually. Review the input fields, chosen models, and held-out scores before running a prediction. |
-| Data Mining | Compare the observed cluster profiles and risk shares. Browse association rules with support, confidence, and lift. |
-| Model Evaluation | Compare all algorithms, the Phase 5 baseline and tuned results, training CV and held-out results, fitted parameters, confusion matrices, and feature importance. |
-| Smart Data Mining Assistant | Ask a suggested or custom question. For local model inference, try “Predict student 0 using the Late scenario.” |
 | What-If Analysis | Review the selected profile and models, then change available inputs to compare predictions. Use **Reset changes** to restore the original inputs. |
+| Data Mining | Compare the observed cluster profiles and risk shares. Browse association rules with support, confidence, and lift. |
+| Model Development | Compare all 7 classifiers and 5 regressors (including dummy baselines) in 5-fold training CV, inspect Phase 4 development experiments, and review Phase 5 grid-search tuning and final model selection. |
+| Model Evaluation | Compare baseline and tuned held-out results, training CV and held-out metrics, fitted parameters, confusion matrices, actual-vs-predicted grades, and permutation feature importance. |
+| Project Assistant | Ask a suggested or custom question. For local model inference, try “Predict student 0 using the Late scenario.” |
 
 Early excludes G1 and G2. Mid allows G1. Late allows G1 and G2. G3 and the classification target are excluded from every model. High risk means G3 0–9, Medium means 10–13, and Low means 14–20. Estimates are subject to model error, and simulated changes cannot establish causality.
 
