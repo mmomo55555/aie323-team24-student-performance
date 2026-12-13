@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.streamlit/secrets.toml
+.env
+.env.*
+.DS_Store
+*.log
+tmp/
+phase5_results.zip
+AIE323_Team24_Final_Submission.zip

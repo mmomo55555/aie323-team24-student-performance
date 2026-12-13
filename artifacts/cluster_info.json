@@ -1,0 +1,17 @@
+{
+  "k": 2,
+  "groups": {
+    "0": {
+      "name": "More social, less study time",
+      "size": 142,
+      "high_risk_pct": 45.8,
+      "mean_G3": 9.58
+    },
+    "1": {
+      "name": "More study time, less social",
+      "size": 253,
+      "high_risk_pct": 25.7,
+      "mean_G3": 10.88
+    }
+  }
+}

@@ -1,0 +1,6 @@
+*.pdf binary
+*.pptx binary
+*.mp4 binary
+*.joblib binary
+notebooks/*.ipynb -text whitespace=cr-at-eol
+student-mat.csv -text whitespace=cr-at-eol

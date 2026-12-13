@@ -1,0 +1,159 @@
+{
+  "what_if": [
+    {
+      "title": "Weekly study time increased",
+      "scenario": "early",
+      "row_id": 0,
+      "field": "studytime",
+      "old": 2,
+      "new": 3,
+      "before": {
+        "grade": 10.637163903476612,
+        "raw_grade": 10.637163903476612,
+        "risk": "Low",
+        "probabilities": {
+          "High": 0.23613211473783602,
+          "Low": 0.492734309559269,
+          "Medium": 0.2711335757028949
+        }
+      },
+      "after": {
+        "grade": 10.683132157444868,
+        "raw_grade": 10.683132157444868,
+        "risk": "Low",
+        "probabilities": {
+          "High": 0.19591036488053737,
+          "Low": 0.5472223694715568,
+          "Medium": 0.25686726564790574
+        }
+      },
+      "delta": 0.045968253968256434
+    },
+    {
+      "title": "Recorded absences reduced",
+      "scenario": "mid",
+      "row_id": 0,
+      "field": "absences",
+      "old": 6,
+      "new": 2,
+      "before": {
+        "grade": 6.655077450967911,
+        "raw_grade": 6.655077450967911,
+        "risk": "High",
+        "probabilities": {
+          "High": 0.9132538031035734,
+          "Low": 0.0025389426144921045,
+          "Medium": 0.08420725428193455
+        }
+      },
+      "after": {
+        "grade": 6.655077450967911,
+        "raw_grade": 6.655077450967911,
+        "risk": "High",
+        "probabilities": {
+          "High": 0.9261509154293233,
+          "Low": 0.003100785630158156,
+          "Medium": 0.07074829894051858
+        }
+      },
+      "delta": 0.0
+    },
+    {
+      "title": "Second-period grade raised",
+      "scenario": "late",
+      "row_id": 0,
+      "field": "G2",
+      "old": 6,
+      "new": 11,
+      "before": {
+        "grade": 6.046579982770726,
+        "raw_grade": 6.046579982770726,
+        "risk": "High",
+        "probabilities": {
+          "High": 0.9077903327797149,
+          "Low": 0.018908828792244762,
+          "Medium": 0.07330083842804035
+        }
+      },
+      "after": {
+        "grade": 11.0174306147075,
+        "raw_grade": 11.0174306147075,
+        "risk": "Medium",
+        "probabilities": {
+          "High": 0.1401795094535792,
+          "Low": 0.053531528254526145,
+          "Medium": 0.8062889622918947
+        }
+      },
+      "delta": 4.9708506319367745
+    }
+  ],
+  "assistant": [
+    {
+      "question": "How many students were in each academic risk category?",
+      "text": "**Project finding.** Observed risk counts are High 130 (32.9%), Medium 165 (41.8%), Low 100 (25.3%), out of 395 mathematics records. High corresponds to G3 0–9, Medium to 10–13 and Low to 14–20.\n\n*Evidence: artifacts/student_features.csv, Phase 2*",
+      "mode": "Local evidence mode",
+      "notice": "Gemini credentials are missing.",
+      "verified_values": [
+        "High 130 (32.9%)",
+        "Medium 165 (41.8%)",
+        "Low 100 (25.3%)"
+      ],
+      "correct": true
+    },
+    {
+      "question": "Which cluster had more high-risk students proportionally?",
+      "text": "**Project finding.** Cluster 0 (More social, less study time) has 142 records, with 65 High-risk records (45.8%) and mean G3 9.58/20. Cluster 1 (More study time, less social) has 253 records, with 65 High-risk records (25.7%) and mean G3 10.88/20. The clusters overlap substantially (silhouette 0.149).\n\n*Evidence: artifacts/student_clusters.csv + student_features.csv, cluster_info.json, Phase 3*",
+      "mode": "Local evidence mode",
+      "notice": "Gemini credentials are missing.",
+      "verified_values": [
+        "45.8%",
+        "25.7%"
+      ],
+      "correct": true
+    },
+    {
+      "question": "Which scenario performed best on the held-out test set?",
+      "text": "**Project finding.** Among tuned models, Late has the highest held-out macro F1 (0.825) and Late has the lowest held-out RMSE (1.512 grade points). All three scenarios use the same 79 test rows.\n\n*Evidence: phase5_results/classification_test.csv and regression_test.csv*",
+      "mode": "Local evidence mode",
+      "notice": "Gemini credentials are missing.",
+      "verified_values": [
+        "Late",
+        "0.825",
+        "1.512"
+      ],
+      "correct": true
+    },
+    {
+      "question": "What was the strongest association rule?",
+      "text": "**Project finding.** The top exported rule by lift is **goes out often + past failures → High risk**. Among 40 matching records its confidence is 72.5%, support 7.34% and lift 2.20. The top behavior-only rule is **goes out often + no paid classes → High risk** (lift 1.48). These are exploratory associations.\n\n*Evidence: artifacts/association_rules.csv, Phase 3*",
+      "mode": "Local evidence mode",
+      "notice": "Gemini credentials are missing.",
+      "verified_values": [
+        "72.5%",
+        "7.34%",
+        "2.20"
+      ],
+      "correct": true
+    },
+    {
+      "question": "Predict student 0 using the Late scenario.",
+      "text": "**Model prediction.** Dataset row 0 in the Late scenario has a predicted grade of **6.05/20** and **High risk**. These estimates support review.\n\n*Evidence: phase5_results/late_clf.joblib and late_reg.joblib*",
+      "mode": "Local inference",
+      "notice": "",
+      "verified_values": [
+        "6.05/20",
+        "High risk"
+      ],
+      "correct": true
+    }
+  ],
+  "gemini_live": [],
+  "passed": [
+    "Six pipelines loaded and reproduced 237 held-out outputs per task.",
+    "Scenario input matrices matched training features for all 395 rows.",
+    "Probability sums, prohibited grade inputs, invalid options and numeric ranges verified.",
+    "Streamlit interaction checks passed on all five pages, including manual entry and reset.",
+    "Gemini response parsing and HTTP 429 fallback passed with simulated HTTP responses."
+  ]
+}

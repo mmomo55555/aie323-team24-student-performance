@@ -1,0 +1,41 @@
+{
+  "shortlist": {
+    "clf": {
+      "early": {
+        "logistic_regression": "Best macro F1 (0.527) and High-risk recall (0.520)",
+        "svm_rbf": "Second-best macro F1 (0.490), improves with balanced weights"
+      },
+      "mid": {
+        "logistic_regression": "Best macro F1 (0.760) and High-risk recall (0.731)",
+        "random_forest": "Macro F1 0.731, large recall gain with balanced weights",
+        "svm_rbf": "Macro F1 0.731, large recall gain with balanced weights"
+      },
+      "late": {
+        "random_forest": "Best macro F1 (0.890) and High-risk recall (0.894)",
+        "gradient_boosting": "Close second in macro F1 (0.885) and recall (0.884)",
+        "logistic_regression": "Simple, explainable reference (macro F1 0.869)"
+      }
+    },
+    "reg": {
+      "early": {
+        "ridge": "Lowest RMSE (4.211), simple model",
+        "random_forest": "Lowest MAE (3.213), can capture non-linear effects"
+      },
+      "mid": {
+        "gradient_boosting": "Lowest RMSE (2.404) and MAE (1.669)",
+        "random_forest": "Second-best RMSE (2.516)",
+        "ridge": "Simple, explainable reference (RMSE 2.542)"
+      },
+      "late": {
+        "gradient_boosting": "Lowest RMSE (1.652) and MAE (0.995)",
+        "random_forest": "Close second (RMSE 1.694)"
+      }
+    }
+  },
+  "keep_g3_zero": true,
+  "use_cluster_label": false,
+  "main_metric": {
+    "clf": "macro_f1",
+    "reg": "RMSE"
+  }
+}

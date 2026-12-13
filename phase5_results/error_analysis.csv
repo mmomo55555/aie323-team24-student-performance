@@ -1,0 +1,4 @@
+scenario,high_total,missed_high,high_predicted_low,false_high,zero_count,MAE_zero,MAE_nonzero
+early,26,18,5,7,7,8.708054304016754,2.5535675676893153
+mid,26,4,0,7,7,4.643950036076598,1.2731650984336076
+late,26,1,0,4,7,2.5085856634776422,0.7931473984560785
