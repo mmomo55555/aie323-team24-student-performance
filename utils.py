@@ -21,7 +21,7 @@ SCENARIOS = {
     "late": "After both period grades (G1 and G2)",
 }
 RISKS = {"High": "0–9", "Medium": "10–13", "Low": "14–20"}
-RISK_COLORS = {"High": "#b84439", "Medium": "#996009", "Low": "#087862"}
+RISK_COLORS = {"High": "#ff8b9a", "Medium": "#fac571", "Low": "#64dfb5"}
 ENGINEERED = {"parent_edu", "alcohol_use", "support_count", "log_absences", "grade_trend"}
 STUDY_BANDS = {1: "<2 hours", 2: "2–5 hours", 3: "5–10 hours", 4: ">10 hours"}
 FIELDS = {

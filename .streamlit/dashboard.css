@@ -1,0 +1,113 @@
+[data-testid="stSidebar"] {
+    border-right: 1px solid #303045;
+}
+
+[data-testid="stSidebar"] [data-testid="stSidebarContent"] {
+    background: #151522;
+}
+
+[data-testid="stSidebar"] [role="radiogroup"] {
+    gap: .3rem;
+    width: 100%;
+}
+
+[data-testid="stSidebar"] [role="radiogroup"] label {
+    min-height: 2.65rem;
+    width: 100%;
+    margin: 0;
+    padding: .42rem .6rem;
+    border: 1px solid transparent;
+    border-radius: .65rem;
+}
+
+[data-testid="stSidebar"] [role="radiogroup"] label:hover,
+[data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) {
+    background: #242039;
+    border-color: #3e345d;
+}
+
+.st-key-lab_brand h3 {
+    color: #e3d9ff;
+    font-size: 1.25rem;
+    line-height: 1.25;
+}
+
+[data-testid="stMainBlockContainer"],
+[data-testid="stAppViewBlockContainer"] {
+    max-width: 1320px;
+    padding-top: 4rem;
+}
+
+.st-key-page_intro {
+    padding: clamp(1.1rem, 3vw, 2.25rem);
+    background: radial-gradient(ellipse at 100% 0%, #31224c 0%, transparent 76%), #1b1b29;
+    border: 1px solid #3e345d;
+    border-left: 3px solid #b197ff;
+    border-radius: 1rem;
+}
+
+.st-key-page_intro h1 {
+    padding: 0;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    line-height: 1.12;
+    letter-spacing: -.045em;
+}
+
+[data-testid="stCaptionContainer"] p {
+    color: #b7b7cb;
+}
+
+[data-testid="stMetric"] {
+    min-width: 0;
+    padding: .9rem 1rem;
+    border: 1px solid #34344a;
+    border-top: 2px solid #7761ad;
+    border-radius: .8rem;
+    background: #1b1b29;
+}
+
+[data-testid="stMetricLabel"] {
+    color: #c2c1d2;
+}
+
+[data-testid="stMetricValue"] {
+    color: #f0eff8;
+    font-size: clamp(1.45rem, 2.5vw, 2.25rem);
+    font-variant-numeric: tabular-nums;
+}
+
+.st-key-overview_grades,
+.st-key-overview_risk {
+    padding: .9rem 1rem;
+    border: 1px solid #34344a;
+    border-radius: .85rem;
+    background: #1b1b29;
+}
+
+[data-testid="stSubheader"] {
+    font-size: clamp(1.12rem, 2vw, 1.45rem);
+    letter-spacing: -.022em;
+}
+
+[data-testid="stChatMessage"] {
+    border: 1px solid #34344a;
+    border-radius: .8rem;
+}
+
+@media (max-width: 640px) {
+    .st-key-overview_stats [data-testid="stHorizontalBlock"] {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: .65rem;
+    }
+
+    .st-key-overview_stats [data-testid="stColumn"] {
+        width: auto;
+        min-width: 0;
+    }
+
+    .st-key-overview_grades,
+    .st-key-overview_risk {
+        padding-inline: .7rem;
+    }
+}
