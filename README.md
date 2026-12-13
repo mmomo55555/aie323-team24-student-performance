@@ -20,28 +20,36 @@ On macOS or Linux, use `python3.12 -m venv .venv` and replace `.venv\Scripts\pyt
 
 | Page | What to do |
 | --- | --- |
-| Overview & Data Analysis | Explore the grade distribution, risk counts, past failures, and rank correlations. |
-| Student Prediction | Select an Early, Mid, or Late scenario, then choose a public dataset profile or enter a profile manually. Run grade and risk prediction. |
-| Data Mining & Model Evaluation | Compare cluster profiles and risk shares, browse association rules, and explore training cross-validation and held-out test results. |
+| Overview & Data Analysis | Explore grades, risk, and correlations. Expand the evidence-based findings and limitations. |
+| Student Prediction | Select a stage and choose a student or enter a profile manually. Review the input fields, chosen models, and held-out scores before running a prediction. |
+| Data Mining | Compare the observed cluster profiles and risk shares. Browse association rules with support, confidence, and lift. |
+| Model Evaluation | Compare all algorithms, the Phase 5 baseline and tuned results, training CV and held-out results, fitted parameters, confusion matrices, and feature importance. |
 | Smart Data Mining Assistant | Ask a suggested or custom question. For local model inference, try “Predict student 0 using the Late scenario.” |
-| What-If Analysis | Choose a profile and change available inputs. The page recalculates the derived features and predictions. Use **Reset changes** to restore the original inputs. |
+| What-If Analysis | Review the selected profile and models, then change available inputs to compare predictions. Use **Reset changes** to restore the original inputs. |
 
 Early excludes G1 and G2. Mid allows G1. Late allows G1 and G2. G3 and the classification target are excluded from every model. High risk means G3 0–9, Medium means 10–13, and Low means 14–20. Estimates are subject to model error, and simulated changes cannot establish causality.
 
 ## Configure Gemini
 
-Set `GEMINI_API_KEY` in the environment or create `.streamlit/secrets.toml` locally with the following keys. `GEMINI_MODEL` is optional.
+For local development, copy [`.env.example`](.env.example) to `.env` at the project root and fill in `GEMINI_API_KEY`. The app reads the file when it runs. `GEMINI_MODEL` is optional.
+
+```dotenv
+GEMINI_API_KEY=replace-with-your-key
+# GEMINI_MODEL=gemini-3.5-flash-lite
+```
+
+You can also set the key in the process environment or use Streamlit Secrets. Environment values and Streamlit Secrets take precedence over `.env`. Use the following TOML in Streamlit Community Cloud's **Secrets** settings or in `.streamlit/secrets.toml` locally.
 
 ```toml
 GEMINI_API_KEY = "replace-with-your-key"
 GEMINI_MODEL = "gemini-3.5-flash-lite"
 ```
 
-The API selects relevant evidence from the project's verified facts. The app renders the chosen evidence and citations directly. Questions that request a prediction for a public row run the fitted pipelines locally. Missing credentials, quota errors, and invalid API responses use the app's local evidence mode. Configure the key through [Google AI Studio](https://aistudio.google.com/app/apikey). The [Gemini structured-output guide](https://ai.google.dev/gemini-api/docs/structured-output) describes the API contract.
+The API selects relevant evidence from the project's verified facts. The app renders the chosen evidence and citations directly. Questions that request a prediction for a public row run the fitted pipelines locally. Missing credentials, quota errors, and invalid API responses use the app's local evidence mode. The repository ignores `.env` and local Streamlit Secrets. Get a key through [Google AI Studio](https://aistudio.google.com/app/apikey). The [Gemini structured-output guide](https://ai.google.dev/gemini-api/docs/structured-output) describes the API contract.
 
 ## Publish on Streamlit Community Cloud
 
-**Public deployment URL** — Pending a connected GitHub and Streamlit account.
+[Open the public Streamlit app](https://aie323-team24-student-performance.streamlit.app/). It deploys `app.py` from the `main` branch of the GitHub repository.
 
 1. Create an empty GitHub repository you are authorized to use. Commit the files in this directory, including `app.py`, `requirements.txt`, `artifacts/`, and `phase5_results/`, then push to the chosen branch. The included submission archives are delivery copies.
 2. Sign in at [Streamlit Community Cloud](https://share.streamlit.io/) and connect the GitHub account or organization that owns the repository.

@@ -9,6 +9,7 @@ import joblib
 import numpy as np
 import pandas as pd
 import sklearn
+from sklearn.metrics import silhouette_score
 
 from artifacts.features import add_features
 
@@ -87,15 +88,19 @@ def students():
     return read_csv("student_features.csv").set_index("row_id")
 
 
-def raw_fields(scenario):
+def scenario_fields(scenario):
     if scenario not in SCENARIOS:
         raise ValueError("Choose Early, Mid, or Late.")
-    return [key for key in read_json("manifest.json", True)["scenarios"][scenario] if key not in ENGINEERED]
+    return read_json("manifest.json", True)["scenarios"][scenario]
+
+
+def raw_fields(scenario):
+    return [key for key in scenario_fields(scenario) if key not in ENGINEERED]
 
 
 def profile_for(row_id, scenario):
     if row_id not in students().index:
-        raise ValueError("Choose an existing mathematics dataset row ID.")
+        raise ValueError("Choose an existing student from the mathematics dataset.")
     return students().loc[row_id, raw_fields(scenario)].to_dict()
 
 
@@ -117,8 +122,7 @@ def model_input(profile, scenario):
                 raise ValueError(f"{label} must be a whole number from {low} to {high}.")
             value = int(value)
         values[field] = value
-    columns = read_json("manifest.json", True)["scenarios"][scenario]
-    return add_features(pd.DataFrame([values]))[columns]
+    return add_features(pd.DataFrame([values]))[scenario_fields(scenario)]
 
 
 @lru_cache(maxsize=6)
@@ -152,5 +156,19 @@ def cluster_risk():
     return counts, counts.div(counts.sum(axis=1), axis=0)
 
 
+@lru_cache(maxsize=1)
+def cluster_silhouette():
+    features = read_csv("cluster_features.csv").set_index("row_id")
+    labels = read_csv("student_clusters.csv").set_index("row_id")["cluster"]
+    return float(silhouette_score(features, labels.loc[features.index]))
+
+
 def pretty_model(name):
-    return {"svm_rbf": "RBF SVM", "knn": "K-nearest neighbors"}.get(name, name.replace("_", " ").capitalize())
+    display_names = {
+        "dummy_majority": "Dummy classifier (majority class)",
+        "dummy_mean": "Dummy regressor (mean grade)",
+        "svm_rbf": "RBF SVM",
+        "knn": "K-nearest neighbors",
+        "ridge": "Ridge regression",
+    }
+    return display_names.get(name, name.replace("_", " ").capitalize())

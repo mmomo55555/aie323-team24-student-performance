@@ -153,7 +153,7 @@
     "Six pipelines loaded and reproduced 237 held-out outputs per task.",
     "Scenario input matrices matched training features for all 395 rows.",
     "Probability sums, prohibited grade inputs, invalid options and numeric ranges verified.",
-    "Streamlit interaction checks passed on all five pages, including manual entry and reset.",
+    "All six Streamlit pages passed, including scenario-specific profiles, held-out metrics, cross-validation algorithms, diagnostic charts, manual prediction, and What-If reset.",
     "Gemini response parsing and HTTP 429 fallback passed with simulated HTTP responses."
   ]
 }

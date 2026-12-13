@@ -11,7 +11,7 @@ import requests
 from streamlit.testing.v1 import AppTest
 
 from assistant import DEFAULT_MODEL, SUGGESTED, answer_question
-from utils import (RISKS, ROOT, SCENARIOS, load_model, model_input, predict, profile_for,
+from utils import (RISKS, ROOT, SCENARIOS, load_model, model_input, predict, pretty_model, profile_for,
                    read_csv, read_json, students)
 
 CASES = [
@@ -109,10 +109,23 @@ def check_assistant():
 def check_app():
     app = AppTest.from_file(str(ROOT / "app.py"), default_timeout=35).run()
     assert not app.exception and not app.error and len(app.metric) == 4
+    assert "Evidence-based findings" in [item.label for item in app.expander]
     nav = app.sidebar.radio[0]
     nav.set_value("Student Prediction").run()
-    for scenario in SCENARIOS:
+    manifest = read_json("manifest.json", True)
+    for scenario, fields in manifest["scenarios"].items():
         app.selectbox[0].set_value(scenario).run()
+        profile = next(item.value for item in app.dataframe if "Recorded value" in item.value)
+        expected_grades = {f"{'First' if grade == 'G1' else 'Second'}-period grade ({grade})"
+                           for grade in ("G1", "G2") if grade in fields}
+        assert {label for label in profile.Attribute if "period grade" in label} == expected_grades
+        counts = next(item.value for item in app.dataframe if "Pipeline input fields" in item.value)
+        assert counts.set_index("Stage").loc[scenario.title(), "Pipeline input fields"] == len(fields)
+        models = " ".join(item.value for item in app.markdown)
+        assert all(pretty_model(name) in models for name in manifest["models"][scenario].values())
+        metrics = next(item.value for item in app.dataframe if "Held-out result" in item.value).set_index("Metric")
+        held_out = read_csv("classification_test.csv", True).query("scenario == @scenario and version == 'tuned'")
+        assert metrics.loc["Macro F1", "Held-out result"] == f"{held_out.iloc[0].macro_f1:.3f}"
         app.button[0].click().run()
         outcome = predict(profile_for(0, scenario), scenario)
         assert app.metric[0].value == f"{outcome['grade']:.2f} / 20" and app.metric[1].value == outcome["risk"]
@@ -120,17 +133,39 @@ def check_app():
     app.radio(key="pred_source").set_value("Manual entry").run()
     app.button[0].click().run()
     assert len(app.metric) == 2 and not app.error
-    nav.set_value("Data Mining & Model Evaluation").run()
-    assert len(app.tabs) == 3 and not app.exception and not app.error
-    next(r for r in app.radio if r.label == "Evaluation scope").set_value("Training cross-validation").run()
+    nav.set_value("Data Mining").run()
+    assert len(app.tabs) == 2 and not app.exception and not app.error
+    assert any({"Support", "Confidence", "Lift"}.issubset(item.value.columns) for item in app.dataframe)
+    nav.set_value("Model Evaluation").run()
+    app.selectbox(key="evaluation_scenario").set_value("late").run()
+    model_table = next(item.value for item in app.dataframe if "Risk classifier" in item.value)
+    assert list(model_table.Stage) == [stage.title() for stage in SCENARIOS]
+    parameters = next(item.value for item in app.dataframe if "Grid-search choice" in item.value)
+    assert "learning_rate = 0.03" in " ".join(parameters["Grid-search choice"])
+    assert len(app.get("plotly_chart")) == 2 and not app.exception and not app.error
+    app.radio(key="evaluation_scope").set_value("Training cross-validation").run()
+    all_algorithm_tables = [item.value for item in app.dataframe if "Algorithm" in item.value and "Candidates" not in item.value]
+    assert [len(frame) for frame in all_algorithm_tables] == [7, 5]
+    app.radio(key="evaluation_scope").set_value("Errors & feature importance").run()
+    assert len(app.get("plotly_chart")) == 4
+    app.radio(key="importance_task").set_value("Regression").run()
+    assert any("Increase in RMSE (grade points)" in item.value.columns for item in app.dataframe)
     assert not app.exception and not app.error
     nav.set_value("What-If Analysis").run()
     next(slider for slider in app.slider if slider.label == "Recorded absences").set_value(2).run()
     assert not app.exception and not app.error
     app.button[0].click().run()
     assert app.metric[0].value == app.metric[1].value
-    nav.set_value("Smart Data Mining Assistant").run()
-    app.chat_input[0].set_value(SUGGESTED[0]).run()
+    app.selectbox(key="what_scenario").set_value("late").run()
+    model_text = " ".join(item.value for item in app.markdown)
+    assert pretty_model(manifest["models"]["late"]["reg"]) in model_text
+    with (
+        patch.dict(os.environ, {"GEMINI_API_KEY": ""}),
+        patch("dotenv.dotenv_values", return_value={}),
+        patch("streamlit.secrets", {}),
+    ):
+        nav.set_value("Smart Data Mining Assistant").run()
+        app.chat_input[0].set_value(SUGGESTED[0]).run()
     assert "High 130" in " ".join(item.value for item in app.markdown)
     assert not app.exception and not app.error
 
@@ -145,7 +180,8 @@ if __name__ == "__main__":
                     "Six pipelines loaded and reproduced 237 held-out outputs per task.",
                     "Scenario input matrices matched training features for all 395 rows.",
                     "Probability sums, prohibited grade inputs, invalid options and numeric ranges verified.",
-                    "Streamlit interaction checks passed on all five pages, including manual entry and reset.",
+                    "All six Streamlit pages passed, including scenario-specific profiles, held-out metrics, "
+                    "cross-validation algorithms, diagnostic charts, manual prediction, and What-If reset.",
                     "Gemini response parsing and HTTP 429 fallback passed with simulated HTTP responses.",
                 ]}
     output = ROOT / "report" / "verification.json"
