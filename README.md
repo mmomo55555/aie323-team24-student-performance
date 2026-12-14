@@ -64,8 +64,7 @@ Run the automated test suite from the repository root:
 ```
 
 Academic submission deliverables included in `report/`:
-- [AIE323_Team24_Final_Report.pdf](report/AIE323_Team24_Final_Report.pdf) — Complete 11-page final report covering all six phases, all 10 EDA charts, bonus verification, live screenshots, limitations, and future work.
+- [AIE323_Team24_Final_Report.pdf](report/AIE323_Team24_Final_Report.pdf) — Complete 13-page final report covering all 14 structured sections, 10 numbered EDA charts, bonus verification, live screenshots, limitations, and future work.
 - [AIE323_Team24_Presentation.pptx](report/AIE323_Team24_Presentation.pptx) — Final presentation deck.
+- [AIE323_Team24_Recorded_Demo_Silent.mp4](report/AIE323_Team24_Recorded_Demo_Silent.mp4) — Silent 3m 40s HD screen recording demonstrating all 9 pages of the running Streamlit application (no audio track).
 - [verification.json](report/verification.json) — Reproducible verification output for models, What-If scenarios, and assistant checks.
-
-The silent application walkthrough video (`AIE323_Team24_Recorded_Demo_Silent.mp4`, 3m 40s, no audio track) is delivered separately outside the Git repository to keep the repository lightweight.

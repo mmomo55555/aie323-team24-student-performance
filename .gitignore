@@ -10,6 +10,7 @@ __pycache__/
 *.log
 *.zip
 *.mp4
+!report/AIE323_Team24_Recorded_Demo_Silent.mp4
 *.webm
 *.wav
 tmp/
